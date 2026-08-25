@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man | Tres Universos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Poppins,Arial,sans-serif;
+  background:#05070d;color:#fff;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;
+  background-image:linear-gradient(135deg,transparent 24%,#fff 25%,transparent 26%,transparent 74%,#fff 75%,transparent 76%);
+  background-size:70px 70px;z-index:0;
+}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 6%;background:rgba(3,5,10,.78);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.1)
+}
+.logo{font-family:'Bebas Neue';font-size:32px;letter-spacing:2px}
+.logo span{color:#e21b2d}
+nav a{color:#ddd;text-decoration:none;margin-left:25px;font-size:14px;font-weight:600}
+nav a:hover{color:#e21b2d}
+
+.hero{
+  min-height:100vh;position:relative;z-index:1;display:flex;align-items:center;
+  padding:120px 8% 70px;
+  background:
+   radial-gradient(circle at 75% 45%,rgba(220,20,45,.28),transparent 35%),
+   radial-gradient(circle at 20% 80%,rgba(20,60,180,.2),transparent 30%);
+}
+.hero-content{max-width:760px}
+.badge{display:inline-block;border:1px solid #e21b2d;color:#ff5160;padding:7px 13px;border-radius:999px;font-size:12px;letter-spacing:2px;margin-bottom:20px}
+h1{font-family:'Bebas Neue';font-size:clamp(75px,13vw,170px);line-height:.82;letter-spacing:2px}
+h1 span{color:#e21b2d;text-shadow:0 0 30px rgba(226,27,45,.35)}
+.hero p{max-width:650px;color:#c8cbd5;margin:25px 0;font-size:17px;line-height:1.8}
+.btn{
+  display:inline-block;background:#e21b2d;color:white;text-decoration:none;
+  padding:14px 24px;border-radius:7px;font-weight:700;box-shadow:0 10px 30px rgba(226,27,45,.25)
+}
+.btn:hover{transform:translateY(-2px);background:#ff2639}
+.spider{
+  position:absolute;right:8%;bottom:7%;font-size:210px;opacity:.08;filter:grayscale(1)
+}
+
+section{position:relative;z-index:1;padding:95px 7%}
+.section-title{font-family:'Bebas Neue';font-size:58px;margin-bottom:12px}
+.section-sub{color:#9da2b2;margin-bottom:45px}
+
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:25px
+}
+.card{
+  min-height:460px;padding:30px;border-radius:18px;position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  transition:.35s;cursor:pointer
+}
+.card:hover{transform:translateY(-10px);border-color:#e21b2d;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.card.tobey{background:linear-gradient(160deg,rgba(170,15,25,.5),rgba(10,12,20,.95))}
+.card.andrew{background:linear-gradient(160deg,rgba(25,70,145,.55),rgba(8,12,25,.95))}
+.card.tom{background:linear-gradient(160deg,rgba(30,100,100,.45),rgba(8,12,25,.95))}
+.card-number{font-family:'Bebas Neue';font-size:100px;opacity:.12;position:absolute;right:20px;top:5px}
+.card h3{font-family:'Bebas Neue';font-size:42px;margin-top:145px}
+.card .actor{color:#e21b2d;font-weight:700;margin:4px 0 18px}
+.card p{color:#c7cad4;line-height:1.7;font-size:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{font-size:11px;padding:6px 9px;border-radius:20px;background:rgba(255,255,255,.1)}
+
+.timeline{max-width:1000px;margin:auto}
+.timeline-item{display:grid;grid-template-columns:170px 1fr;gap:30px;padding:25px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.timeline-year{font-family:'Bebas Neue';font-size:34px;color:#e21b2d}
+.timeline h3{font-size:22px;margin-bottom:8px}
+.timeline p{color:#aeb2bf;line-height:1.7}
+
+.compare{
+  overflow-x:auto;border:1px solid rgba(255,255,255,.1);border-radius:15px
+}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:17px;border-bottom:1px solid rgba(255,255,255,.08)}
+th{background:rgba(226,27,45,.15);font-size:14px}
+td{color:#c6cad4;font-size:14px}
+
+.cta{text-align:center;background:radial-gradient(circle,rgba(226,27,45,.2),transparent 55%)}
+.cta h2{font-family:'Bebas Neue';font-size:70px}
+.cta p{color:#aeb2bf;margin:10px auto 28px;max-width:650px}
+
+footer{text-align:center;padding:30px;color:#777;font-size:12px;border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:1}
+
+@media(max-width:800px){
+  nav div:last-child{display:none}
+  .cards{grid-template-columns:1fr}
+  .hero{padding-left:6%}
+  .spider{font-size:120px;right:3%}
+  .timeline-item{grid-template-columns:1fr;gap:5px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SPIDER<span>VERSE</span></div>
+  <div>
+    <a href="#universos">Universos</a>
+    <a href="#historia">Historia</a>
+    <a href="#comparacion">Comparación</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="badge">TRES HÉROES · TRES UNIVERSOS · UN LEGADO</div>
+    <h1>SPIDER<br><span>MAN</span></h1>
+    <p>
+      Una experiencia dedicada a las tres grandes versiones cinematográficas
+      del Hombre Araña: Tobey Maguire, Andrew Garfield y Tom Holland.
+      Explora sus historias, diferencias, villanos y evolución.
+    </p>
+    <a class="btn" href="#universos">EXPLORAR EL MULTIVERSO ↓</a>
+  </div>
+  <div class="spider">🕷️</div>
+</header>
+
+<section id="universos">
+  <div class="section-title">LOS TRES UNIVERSOS</div>
+  <div class="section-sub">Cada Spider-Man tiene una historia, una personalidad y un legado diferente.</div>
+
+  <div class="cards">
+    <article class="card tobey">
+      <div class="card-number">01</div>
+      <h3>TOBEY MAGUIRE</h3>
+      <div class="actor">Peter Parker · Tierra de la trilogía original</div>
+      <p>
+        El Spider-Man que marcó una generación. Peter comienza como un joven
+        tímido y termina enfrentándose a enemigos como Green Goblin, Doctor
+        Octopus, Sandman y Venom.
+      </p>
+      <div class="tags"><span class="tag">Responsabilidad</span><span class="tag">Trilogía</span><span class="tag">2002–2007</span></div>
+    </article>
+
+    <article class="card andrew">
+      <div class="card-number">02</div>
+      <h3>ANDREW GARFIELD</h3>
+      <div class="actor">Peter Parker · The Amazing Spider-Man</div>
+      <p>
+        Una versión más sarcástica, ágil y emocional. Su relación con Gwen
+        Stacy es una de las partes centrales de su historia, mientras se
+        enfrenta a Lizard, Electro y Green Goblin.
+      </p>
+      <div class="tags"><span class="tag">Gwen Stacy</span><span class="tag">Agilidad</span><span class="tag">2012–2014</span></div>
+    </article>
+
+    <article class="card tom">
+      <div class="card-number">03</div>
+      <h3>TOM HOLLAND</h3>
+      <div class="actor">Peter Parker · Marvel Cinematic Universe</div>
+      <p>
+        El Spider-Man más joven del MCU. Su historia conecta directamente con
+        otros héroes y lleva al personaje desde un adolescente impulsivo hasta
+        un héroe mucho más independiente.
+      </p>
+      <div class="tags"><span class="tag">MCU</span><span class="tag">Multiverso</span><span class="tag">2016–actualidad</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="section-title">LA EVOLUCIÓN</div>
+  <div class="section-sub">De un adolescente que descubre sus poderes a tres Spider-Man compartiendo el mismo destino.</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">2002</div>
+      <div><h3>El comienzo de Tobey</h3><p>Peter Parker obtiene sus poderes y aprende la lección que definirá su vida: con un gran poder viene una gran responsabilidad.</p></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2012</div>
+      <div><h3>Una nueva araña</h3><p>Andrew Garfield reinventa al personaje con un Peter más rebelde y una historia marcada por su vínculo con Gwen Stacy.</p></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2016</div>
+      <div><h3>Spider-Man entra al MCU</h3><p>Tom Holland aparece como Peter Parker dentro del universo de Marvel Studios y comienza su camino junto a otros héroes.</p></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2021</div>
+      <div><h3>El multiverso se rompe</h3><p>Los caminos de los tres Spider-Man se cruzan. Peter descubre que no está solo y los tres héroes se unen para enfrentar amenazas de sus universos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="comparacion">
+  <div class="section-title">CARA A CARA</div>
+  <div class="section-sub">Tres interpretaciones del mismo héroe.</div>
+  <div class="compare">
+    <table>
+      <tr><th>Característica</th><th>Tobey</th><th>Andrew</th><th>Tom</th></tr>
+      <tr><td>Personalidad</td><td>Reservado y noble</td><td>Sarcástico y rebelde</td><td>Joven, energético y curioso</td></tr>
+      <tr><td>Relación principal</td><td>Mary Jane</td><td>Gwen Stacy</td><td>MJ</td></tr>
+      <tr><td>Estilo de combate</td><td>Fuerza y experiencia</td><td>Acrobacia y agilidad</td><td>Agilidad + tecnología</td></tr>
+      <tr><td>Mayor aprendizaje</td><td>Responsabilidad</td><td>Perder y seguir adelante</td><td>Ser héroe sin depender de otros</td></tr>
+      <tr><td>Universo</td><td>Trilogía de Sam Raimi</td><td>The Amazing Spider-Man</td><td>Marvel Cinematic Universe</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>UN HÉROE. TRES VIDAS.</h2>
+  <p>
+    Diferentes mundos, diferentes pérdidas y diferentes caminos.
+    Pero todos entienden lo mismo: Peter Parker siempre elige levantarse.
+  </p>
+  <a class="btn" href="#universos">VOLVER ARRIBA ↑</a>
+</section>
+
+<footer>
+  SPIDERVERSE · Página fan creada con HTML y CSS · No oficial
+</footer>
+
+</body>
+</html>
